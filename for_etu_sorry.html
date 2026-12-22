@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe4ef">
+  <title>For Etu ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+    :root { --pink:#f7a9c4; --deep:#a83d68; --cream:#fff8f8; --ink:#603247; }
+    * { box-sizing:border-box }
+    body {
+      margin:0; min-height:100vh; overflow-x:hidden; color:var(--ink);
+      font-family:'DM Sans',sans-serif;
+      background:radial-gradient(circle at 15% 15%,#fff 0 2%,transparent 24%),
+                 linear-gradient(135deg,#fff0f5,#ffe0ec 52%,#fbd0e2);
+    }
+    .wrap { min-height:100vh; display:grid; place-items:center; padding:28px 16px; position:relative; isolation:isolate; }
+    .glow { position:fixed; width:330px;height:330px;border-radius:50%;filter:blur(65px);opacity:.45;z-index:-1;pointer-events:none;background:#ffb8d1; }
+    .glow.one {top:-130px;left:-100px}.glow.two {right:-130px;bottom:-140px;background:#e8b9e8}
+    .card {
+      width:min(100%,760px); min-height:650px; padding:clamp(22px,5vw,48px);
+      border:1px solid rgba(255,255,255,.8); border-radius:30px;
+      background:rgba(255,255,255,.64); box-shadow:0 24px 80px rgba(160,73,111,.16);
+      backdrop-filter:blur(14px); text-align:center; position:relative; overflow:hidden;
+    }
+    .eyebrow { color:#b65a80; text-transform:uppercase; letter-spacing:.22em;font-size:.72rem;font-weight:700 }
+    h1,h2 {font-family:'Playfair Display',serif}
+    h1 {font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.08;margin:12px 0;color:#8e365d}
+    h2 {font-size:clamp(1.9rem,5vw,3rem);margin:0 0 14px;color:#963b64}
+    .intro {max-width:480px;margin:0 auto 20px;line-height:1.7;color:#80566a}
+    .door-stage {height:360px;display:grid;place-items:center;perspective:1100px;position:relative;margin:8px auto 18px}
+    .door-frame {
+      width:220px;height:330px;position:relative;border:12px solid #f5c6d8;border-bottom:0;
+      border-radius:115px 115px 0 0;background:linear-gradient(#ffd8e7,#f8b7d0);
+      box-shadow:0 15px 35px rgba(153,65,103,.18);perspective:900px;
+    }
+    .door {
+      position:absolute;inset:0;transform-origin:left center;transform:rotateY(0deg);
+      transition:transform 1.35s cubic-bezier(.2,.75,.2,1);transform-style:preserve-3d;
+      border:7px solid #d77b9d;border-bottom:0;border-radius:100px 100px 0 0;
+      background:linear-gradient(110deg,#f6a9c4,#e985aa);
+      display:flex;align-items:center;justify-content:center;cursor:pointer;
+      box-shadow:inset 8px 0 16px rgba(255,255,255,.35),inset -8px 0 14px rgba(130,43,81,.1);
+    }
+    .door::before,.door::after {content:"";position:absolute;left:18px;right:18px;border:3px solid rgba(255,240,246,.72);border-radius:75px 75px 8px 8px}
+    .door::before {top:22px;height:105px}.door::after {top:143px;height:145px;border-radius:12px}
+    .door.open {transform:rotateY(-108deg)}
+    .knob {position:absolute;right:17px;top:52%;width:13px;height:13px;border-radius:50%;background:#fff0b8;box-shadow:0 0 0 3px #d48a45,0 0 12px #fff}
+    .door-heart {font-size:2.4rem;z-index:1;filter:drop-shadow(0 3px 2px #b85e83)}
+    .room {
+      position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:radial-gradient(ellipse at 50% 30%,#fff7fb,#f8bcd2 72%,#eaa0bf);
+      opacity:0;transition:opacity .8s .45s;overflow:hidden;
+    }
+    .room.show {opacity:1}
+    .room h3 {font-family:'Playfair Display',serif;font-size:1.65rem;color:#9c3d67;margin:0 0 8px}
+    .room p {margin:0;color:#9d5b79;font-size:.9rem}
+    .room-art {font-size:3rem;margin-bottom:10px;filter:drop-shadow(0 5px 6px #d77b9d)}
+    .hint {font-size:.88rem;color:#a65b7b;margin:0 0 8px}
+    button {
+      border:0;border-radius:999px;padding:14px 25px;font:700 1rem 'DM Sans',sans-serif;
+      color:white;background:linear-gradient(135deg,#e879a5,#c64e80);cursor:pointer;
+      box-shadow:0 10px 24px rgba(194,75,125,.25);transition:transform .2s,box-shadow .2s;
+    }
+    button:hover {transform:translateY(-2px);box-shadow:0 13px 28px rgba(194,75,125,.32)}
+    button:focus-visible,.door:focus-visible {outline:3px solid #9b3a64;outline-offset:5px}
+    .message {display:none;animation:rise .8s ease both}
+    .message.show {display:block}
+    .letter {
+      max-width:560px;margin:18px auto 22px;padding:24px clamp(18px,4vw,34px);
+      background:rgba(255,255,255,.78);border:1px solid #f7d3e0;border-radius:22px;
+      box-shadow:0 12px 35px rgba(158,72,111,.09);text-align:left;line-height:1.85;color:#70465a;
+    }
+    .letter p {margin:0 0 12px}.letter p:last-child{margin:0}
+    .signature {text-align:right;font-family:'Playfair Display',serif;font-size:1.2rem;color:#a43e6b;margin-top:16px}
+    .forgive {margin-top:2px}
+    .response {min-height:28px;margin:14px 0 0;color:#a13c68;font-weight:700}
+    .tiny {font-size:.78rem;color:#a8798e;margin-top:20px}
+    .heart {position:fixed;bottom:-40px;z-index:5;pointer-events:none;animation:floatUp linear forwards;opacity:.8}
+    @keyframes floatUp {to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+    @keyframes rise {from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:480px){.card{min-height:620px;border-radius:24px}.door-stage{height:330px}.door-frame{transform:scale(.9)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="glow one"></div><div class="glow two"></div>
+  <main class="wrap">
+    <section class="card" aria-live="polite">
+      <div id="welcome">
+        <div class="eyebrow">A little something for you</div>
+        <h1>Hey, Etu… <span aria-hidden="true">💕</span></h1>
+        <p class="intro">I made a tiny place just for you. There's something I really want to tell you, so… will you open the door?</p>
+        <div class="door-stage">
+          <div class="door-frame">
+            <div class="room" id="room">
+              <div class="room-art" aria-hidden="true">🧸🌷🕯️</div>
+              <h3>A room full of love</h3>
+              <p>And one very sorry heart…</p>
+            </div>
+            <div class="door" id="door" role="button" tabindex="0" aria-label="Open the pink door">
+              <span class="door-heart" aria-hidden="true">♥</span><span class="knob"></span>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="hint">Tap the door to open it 🚪</p>
+        <button id="openBtn" type="button">Open the door ❤️</button>
+      </div>
+
+      <div class="message" id="message">
+        <div class="eyebrow">From my heart to yours</div>
+        <h2>I'm sorry, Etu. 🥺</h2>
+        <div class="letter">
+          <p>My dear Etu,</p>
+          <p>I know you're upset, and I don't want to pretend that everything is okay when it isn't. I'm truly sorry for hurting you and for the things I could have handled better.</p>
+          <p>You matter so much to me. Your feelings matter, and I never want you to feel that I'm taking them lightly. I may not always find the perfect words, but I want to listen, understand, and do better—not just say sorry.</p>
+          <p>I'm not asking you to stop being upset instantly. Take the time you need. I just hope you'll let me make things right, one little step at a time.</p>
+          <p>Until then, please remember: you are loved, you are precious to me, and I'm here. ❤️</p>
+          <div class="signature">With all my love,<br>Your person 💗</div>
+        </div>
+        <button class="forgive" id="forgiveBtn" type="button">Can you forgive me? 🥺</button>
+        <p class="response" id="response" role="status"></p>
+        <p class="tiny">No pressure, no rush. Just a little reminder that I care. 🌸</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const door = document.getElementById('door');
+    const room = document.getElementById('room');
+    const openBtn = document.getElementById('openBtn');
+    const hint = document.getElementById('hint');
+    const welcome = document.getElementById('welcome');
+    const message = document.getElementById('message');
+    let opened = false;
+
+    function openDoor() {
+      if (opened) return;
+      opened = true;
+      door.classList.add('open');
+      room.classList.add('show');
+      hint.textContent = 'A little surprise is waiting inside… 💗';
+      openBtn.disabled = true;
+      openBtn.textContent = 'The door is opening…';
+      setTimeout(() => {
+        welcome.style.display = 'none';
+        message.classList.add('show');
+        burstHearts(18);
+      }, 1450);
+    }
+    door.addEventListener('click', openDoor);
+    door.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDoor(); }
+    });
+    openBtn.addEventListener('click', openDoor);
+
+    function makeHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = ['💗','💕','💖','🌸','♥'][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.fontSize = (15 + Math.random()*19) + 'px';
+      heart.style.animationDuration = (5 + Math.random()*4) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9500);
+    }
+    function burstHearts(count) { for(let i=0;i<count;i++) setTimeout(makeHeart,i*110); }
+    setInterval(() => { if(message.classList.contains('show')) makeHeart(); }, 850);
+
+    document.getElementById('forgiveBtn').addEventListener('click', () => {
+      const response = document.getElementById('response');
+      response.textContent = 'Thank you for hearing me, Etu. I love you. ❤️';
+      burstHearts(24);
+    });
+  </script>
+</body>
+</html>
